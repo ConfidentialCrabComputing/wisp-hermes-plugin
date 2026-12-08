@@ -2288,9 +2288,10 @@ while True:
         self.assertEqual(hermes.wait(timeout=20), 7)
 
     def test_it_exits_128_plus_the_signal_that_killed_hermes(self):
+        # "up" only once SIGUSR1 kills: one forwarded sooner met the handler that only says its name.
         hermes, _ = self.start(self.HANDLERS + """
-print("up", flush=True)
 signal.signal(signal.SIGUSR1, lambda *_: os.kill(os.getpid(), signal.SIGKILL))
+print("up", flush=True)
 while True:
     signal.pause()
 """)
